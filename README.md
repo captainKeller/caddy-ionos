@@ -9,6 +9,9 @@ from the internet.
 
 Unofficial; not affiliated with Caddy or IONOS.
 
+Available on [Docker Hub](https://hub.docker.com/r/captainkeller/caddy-ionos) and the
+[GitHub Container Registry](https://github.com/captainKeller/caddy-ionos/pkgs/container/caddy-ionos).
+
 ```sh
 docker pull captainkeller/caddy-ionos:latest
 # or
@@ -44,7 +47,7 @@ app.example.com {
 ```yaml
 services:
   caddy:
-    image: ghcr.io/captainkeller/caddy-ionos:latest
+    image: captainkeller/caddy-ionos:latest
     restart: unless-stopped
     env_file: .env
     ports:
