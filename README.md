@@ -10,6 +10,8 @@ from the internet.
 Unofficial; not affiliated with Caddy or IONOS.
 
 ```sh
+docker pull captainkeller/caddy-ionos:latest
+# or
 docker pull ghcr.io/captainkeller/caddy-ionos:latest
 ```
 
@@ -29,19 +31,11 @@ IONOS_API_TOKEN=prefix.secret
 `conf/Caddyfile`:
 
 ```caddyfile
-*.example.com {
+app.example.com {
 	tls {
 		dns ionos {env.IONOS_API_TOKEN}
 	}
-
-	@app host app.example.com
-	handle @app {
-		reverse_proxy app:8080
-	}
-
-	handle {
-		abort
-	}
+	reverse_proxy app:8080
 }
 ```
 
@@ -76,43 +70,17 @@ An IONOS token can write to every zone of the account. See the
 
 ## Tags
 
-| Tag | Moves with |
+| Tag | What you get |
 |---|---|
-| `2.11.9-ionos-1.3.0` | base image rebuilds only |
-| `2.11.9` | module updates |
-| `2.11`, `2` | Caddy updates within that version |
-| `latest` | everything |
-
-Every tag can be rebuilt when the base image gets security fixes. Pin a digest if you need the
-exact same image.
-
-## How it stays up to date
-
-All versions are pinned in the [Dockerfile](Dockerfile).
-[Renovate](https://docs.renovatebot.com) proposes updates; minor and patch updates are merged
-once the tests pass on every platform. A push to `main` that changes the
-image, its tests or the workflow publishes the image.
-
-## Development
-
-```sh
-docker build -t caddy-ionos:test .
-tests/smoke.sh caddy-ionos:test
-```
-
-A fork publishes to its own `ghcr.io/<owner>/<repo>`. To push to Docker Hub as well, set these
-under *Settings → Secrets and variables → Actions*:
-
-- variable `DOCKERHUB_USERNAME`
-- secret `DOCKERHUB_TOKEN`, an access token with read and write permission
+| `latest` | the newest Caddy |
+| `2` | the newest Caddy 2.x |
+| `2.11` | the newest Caddy 2.11.x |
+| `2.11.9` | this Caddy version |
+| `2.11.9-ionos-1.3.0` | this Caddy version with this version of the IONOS module |
 
 ## License
 
-The files in this repository are licensed under [MIT](LICENSE).
-
-The image contains software under other licenses: Caddy (Apache-2.0), the IONOS module (MIT) and
-the Go modules they use. The license texts are in `/usr/share/licenses/caddy-ionos`. The packages
-of the base image come from [Alpine Linux](https://pkgs.alpinelinux.org/packages), some of them
-under the GPL; Alpine publishes their [sources](https://gitlab.alpinelinux.org/alpine/aports).
-
-Caddy and IONOS are trademarks of their respective owners.
+The files in this repository are licensed under [MIT](LICENSE). The image contains Caddy
+(Apache-2.0), the IONOS module (MIT) and other open source software, including packages from
+[Alpine Linux](https://gitlab.alpinelinux.org/alpine/aports). The license texts of Caddy and its
+modules are in `/usr/share/licenses/caddy-ionos`.
