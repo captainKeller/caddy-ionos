@@ -1,6 +1,11 @@
 # caddy-ionos
 
-[![build](https://github.com/captainKeller/caddy-ionos/actions/workflows/build.yml/badge.svg)](https://github.com/captainKeller/caddy-ionos/actions/workflows/build.yml)
+[![build](https://github.com/captainKeller/caddy-ionos/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/captainKeller/caddy-ionos/actions/workflows/build.yml)
+[![Docker Hub](https://img.shields.io/docker/v/captainkeller/caddy-ionos?sort=semver&logo=docker&logoColor=white&label=Docker%20Hub)](https://hub.docker.com/r/captainkeller/caddy-ionos)
+[![Docker pulls](https://img.shields.io/docker/pulls/captainkeller/caddy-ionos?logo=docker&logoColor=white&label=pulls)](https://hub.docker.com/r/captainkeller/caddy-ionos)
+[![image size](https://img.shields.io/docker/image-size/captainkeller/caddy-ionos/latest?logo=docker&logoColor=white&label=size)](https://hub.docker.com/r/captainkeller/caddy-ionos/tags)
+[![GHCR](https://img.shields.io/badge/GHCR-caddy--ionos-blue?logo=github)](https://github.com/captainKeller/caddy-ionos/pkgs/container/caddy-ionos)
+[![license](https://img.shields.io/github/license/captainKeller/caddy-ionos)](LICENSE)
 
 The official [Caddy](https://caddyserver.com) image plus the
 [IONOS DNS module](https://github.com/caddy-dns/ionos). With it, Caddy gets TLS certificates
