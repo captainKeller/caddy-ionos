@@ -10,6 +10,28 @@ permissions:
   contents: read
 
 jobs:
+  # Does the change touch anything the image or its tests depend on?
+  changes:
+    runs-on: ubuntu-26.04
+    outputs:
+      image: ${{ steps.diff.outputs.image }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          # A pull request is checked out as a merge commit, its first parent is the target branch
+          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
+        run: |
+          image=true
+          # Without a usable base (manual run, rewritten history) build everything
+          if [ -n "$BASE" ] && files=$(git diff --name-only "$BASE" HEAD); then
+            printf '%s\n' "$files"
+            grep -qE '^(Dockerfile|\.dockerignore|tests/.*|\.github/workflows/build\.yml)$' <<<"$files" || image=false
+          fi
+          echo "image=$image" | tee -a "$GITHUB_OUTPUT"
+
   lint:
     runs-on: ubuntu-26.04
     steps:
@@ -17,6 +39,8 @@ jobs:
       - run: shellcheck --severity=warning tests/*.sh
 
   test:
+    needs: changes
+    if: needs.changes.outputs.image == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -44,6 +68,17 @@ jobs:
         env:
           PLATFORM: ${{ matrix.platform }}
 
+  # The one required check for main. A skipped test job is fine, a failed or cancelled one is not.
+  ci:
+    needs: [changes, lint, test]
+    if: always()
+    runs-on: ubuntu-26.04
+    steps:
+      - env:
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: '[ "$FAILED" = false ]'
+
+  # Skipped along with the tests
   publish:
     needs: [lint, test]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
