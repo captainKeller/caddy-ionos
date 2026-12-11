@@ -90,7 +90,8 @@ exact same image.
 
 All versions are pinned in the [Dockerfile](Dockerfile).
 [Renovate](https://docs.renovatebot.com) proposes updates; minor and patch updates are merged
-once the tests pass on every platform. Each push to `main` publishes the image.
+once the tests pass on every platform. A push to `main` that changes the
+image, its tests or the workflow publishes the image.
 
 ## Development
 
