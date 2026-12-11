@@ -82,6 +82,13 @@ check "a Caddyfile with the IONOS DNS challenge is valid" \
   run "${mount[@]}" -e IONOS_API_TOKEN=prefix.secret "$image" \
   caddy validate --config /etc/caddy/Caddyfile
 
+check "the license texts are included" \
+  run "$image" sh -ec 'cd /usr/share/licenses/caddy-ionos
+    test -s go/LICENSE
+    test -s github.com/caddyserver/caddy/v2@*/LICENSE
+    test -s github.com/caddy-dns/ionos@*/LICENSE
+    test -s github.com/libdns/ionos@*/LICENSE'
+
 container=$(docker run -d "${args[@]}" "${mount[@]}" -e IONOS_API_TOKEN=prefix.secret \
   --network none "$image")
 check "the default command serves HTTP" serves

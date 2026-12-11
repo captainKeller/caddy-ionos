@@ -107,5 +107,11 @@ under *Settings → Secrets and variables → Actions*:
 
 ## License
 
-[MIT](LICENSE) for the files in this repository. Caddy is licensed under Apache-2.0, the IONOS
-module under MIT.
+The files in this repository are licensed under [Apache-2.0](LICENSE).
+
+The image contains software under other licenses: Caddy (Apache-2.0), the IONOS module (MIT) and
+the Go modules they use. The license texts are in `/usr/share/licenses/caddy-ionos`. The packages
+of the base image come from [Alpine Linux](https://pkgs.alpinelinux.org/packages), some of them
+under the GPL; Alpine publishes their [sources](https://gitlab.alpinelinux.org/alpine/aports).
+
+Caddy and IONOS are trademarks of their respective owners.
