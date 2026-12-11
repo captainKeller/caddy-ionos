@@ -1,0 +1,15 @@
+{
+	# No ACME traffic when the container is started by the test
+	auto_https disable_certs
+}
+
+test.example.com {
+	tls {
+		dns ionos {env.IONOS_API_TOKEN}
+	}
+	respond "ok"
+}
+
+http://127.0.0.1:8080 {
+	respond "caddy-ionos works"
+}
