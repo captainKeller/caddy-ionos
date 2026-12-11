@@ -10,7 +10,7 @@ from the internet.
 Unofficial; not affiliated with Caddy or IONOS.
 
 ```sh
-docker pull ghcr.io/captainkeller/caddy-ionos:2
+docker pull ghcr.io/captainkeller/caddy-ionos:latest
 ```
 
 Platforms: `linux/amd64`, `linux/arm64`, `linux/arm/v7`.
@@ -50,7 +50,7 @@ IONOS_API_TOKEN=prefix.secret
 ```yaml
 services:
   caddy:
-    image: ghcr.io/captainkeller/caddy-ionos:2
+    image: ghcr.io/captainkeller/caddy-ionos:latest
     restart: unless-stopped
     env_file: .env
     ports:
