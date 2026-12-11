@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Smoke test for a built image: tests/smoke.sh <image> [platform]
 # Expected versions come from the Dockerfile. Needs no IONOS account and no network.
-# shellcheck disable=SC2329  # functions are called through check
 set -euo pipefail
 
 image=${1:?usage: smoke.sh <image> [platform]}
