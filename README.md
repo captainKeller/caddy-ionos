@@ -107,7 +107,7 @@ under *Settings → Secrets and variables → Actions*:
 
 ## License
 
-The files in this repository are licensed under [Apache-2.0](LICENSE).
+The files in this repository are licensed under [MIT](LICENSE).
 
 The image contains software under other licenses: Caddy (Apache-2.0), the IONOS module (MIT) and
 the Go modules they use. The license texts are in `/usr/share/licenses/caddy-ionos`. The packages
