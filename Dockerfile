@@ -1,6 +1,6 @@
 # The builder runs on the native platform and cross-compiles: no emulation, fast builds.
 # Keep both caddy tags on the same version; the builder image sets CADDY_VERSION for xcaddy.
-FROM --platform=$BUILDPLATFORM caddy:2.11.9-builder@sha256:8e55b867a920d1aa86d7889e73a4e06740443d6d8d7c85580f648af860c6169c AS builder
+FROM --platform=$BUILDPLATFORM caddy:2.11.9-builder@sha256:409a9e515de42fb07fda78ac23b0c37f75d6a039858c399cad3de5c1c97eeeeb AS builder
 
 # renovate: datasource=go depName=github.com/caddy-dns/ionos
 ARG IONOS_VERSION=v1.3.0
